@@ -57,4 +57,28 @@ The two sketches share the same music engine and differ only in the controls. Op
 
 ## Hardware
 
-- Waveshare RP2040-Zero (any RP2040 board should work with pin changes
+- Waveshare RP2040-Zero (any RP2040 board should work with pin changes)
+- Audio out: PWM on GP14 through an RC filter to an amp, and/or S/PDIF on GP10 to a TOSLINK transmitter module (or coax through 430 ohm and 100 nF)
+- Controls: see the table above
+
+The wiring details are in the header comment of each sketch.
+
+## Build
+
+1. Install the Raspberry Pi Pico/RP2040 core by Earle Philhower in the Arduino IDE.
+2. Select the board "Waveshare RP2040 Zero" at 133 MHz.
+3. Open the sketch folder you chose (the `.ino` inside) and upload.
+
+## Changes
+
+- **v5.1:** two control builds (encoder with hold-and-turn volume, and a one-button build with click patterns); the volume is remembered across power cycles.
+- **v5:** smoother drums (soft noise, rounder snares, quieter hats and crashes), lower bass, song forms with an exact-repeat hook and a key lift on the last chorus, voice-led chords and turnarounds, rhythm cells and melody contour rules, light timing humanization, and two new styles (Celtic and Lofi).
+- **v4:** band-limited oscillators, per-voice filters, plucked-string tones and a fuller drum kit.
+
+## Status
+
+The v5 music engine has been tested in simulation (S/PDIF decode, clipping, CPU cycle budget on a Cortex-M0+ emulator) and run on a real board. The remembered volume and the one-button controls are newer and have had less testing on hardware. Levels and tones are tuned by ear, so expect to adjust them.
+
+## License
+
+MIT
